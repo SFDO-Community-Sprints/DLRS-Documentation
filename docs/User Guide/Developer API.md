@@ -136,6 +136,8 @@ global static void testHandler(SObject dummyChildRecord);
 
 DLRS supports disabling a rollup just for the current transaction. Using these APIs affects only the current transaction and changes do not persist. Use these when you know that a rollup is not needed and you want to save CPU time, or when you know DLRS taking action won't work or will cause undesired outcomes.
 
+Bypasses are checked when rollups run in response to record changes, through `triggerHandler` or `rollup(existingRecords, newRecords, sObjectType)`. They are not checked when you request a rollup directly with `rollup(List<dlrs.RollupService.RollupToCalculate>)`, `rollup(List<SObject>)` or the `dlrs.RollupActionCalculate` Flow action.
+
 ### dlrs.RollupService.isBypassed
 
 ```apex
