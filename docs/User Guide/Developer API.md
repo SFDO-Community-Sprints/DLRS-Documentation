@@ -94,6 +94,17 @@ global static Id runJobToCalculate(
 );
 ```
 
+### dlrs.RollupService.runJobToProcessScheduledItems
+
+Start the `dlrs.RollupJob` batch job to process any `dlrs__LookupRollupSummaryScheduleItems__c` records in your org.
+
+```apex
+/**
+  * Starts the Job to process the scheduled items for rollup
+  **/
+global static Id runJobToProcessScheduledItems();
+```
+
 ### dlrs.RollupService.RollupToCaclulate
 
 `dlrs.RollupService.RollupToCalculate` is a paired parent record id and rollup unique name that you want DLRS to recalculate for you. Pass a list of those to `dlrs.RollupService.rollup` for DLRS to calculate and apply those changes to the parent record on your behalf.
@@ -166,17 +177,6 @@ global static Boolean clearBypass(String rollupName);
   * Clears the bypass of all rollups.
   */
 global static void clearAllBypasses();
-```
-
-### dlrs.RollupService.runJobToProcessScheduledItems
-
-Start the `dlrs.RollupJob` batch job to process any `dlrs__LookupRollupSummaryScheduleItems__c` records in your org.
-
-```apex
-/**
-  * Starts the Job to process the scheduled items for rollup
-  **/
-global static Id runJobToProcessScheduledItems();
 ```
 
 ## dlrs.RollupJob
