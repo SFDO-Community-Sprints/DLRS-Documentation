@@ -219,5 +219,5 @@ global class RollupToCalculate {
     label='Calculates a rollup'
     description='Provide the Id of the parent record and the unique name of the rollup to calculate, you specificy the same Id multiple times to invoke multiple rollups'
   )
-  global static void calculate(List<dlrs.RollupToCalculate> rollupsToCalculate)
+  global static void calculate(List<dlrs.RollupActionCalculate.RollupToCalculate> rollupsToCalculate)
 ```
