@@ -10,7 +10,7 @@ has_children: false
 
 Declarative Lookup Rollup Summaries includes globally exposed methods for driving it directly through Apex or other tools. This enables you to do things like have your own triggers or only invoke DLRS under limited or explicit conditions. You can use the Bypass API to control which rollups are evaluated, disabling specific or all rollups for that transaction.
 
-## RollupService
+## dlrs.RollupService
 
 ### dlrs.RollupService.triggerHandler
 
@@ -198,13 +198,13 @@ global with sharing class dlrs.RollupJob implements Schedulable, Database.Batcha
 
 The `calculate` invocable method takes a list of `dlrs.RollupActionCalculate.RollupToCalculate` as the work list to process. Each instance holds the parent record's id and the unique name of the rollup that should be run. Include one object instance for each parent & rollup pair that needs to be evaluated.
 
-### RollupActionCalculate.RollupToCalculate
+### dlrs.RollupActionCalculate.RollupToCalculate
 
 ```apex
 /**
   * Describes a specific rollup to process
   **/
-global class RollupToCalculate {
+global class dlrs.RollupActionCalculate.RollupToCalculate {
   @InvocableVariable(label='Parent Record Id' required=true)
   global Id ParentId;
   @InvocableVariable(label='Rollup Summary Unique Name' required=true)
@@ -212,7 +212,7 @@ global class RollupToCalculate {
 }
 ```
 
-### RollupActionCalculate.calculate
+### dlrs.RollupActionCalculate.calculate
 
 ```apex
   @InvocableMethod(
