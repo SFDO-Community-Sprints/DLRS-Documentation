@@ -27,13 +27,13 @@ global static void triggerHandler(SObjectType childObjectType);
 
 ### dlrs.RollupService.rollup
 
-Pass a prepared list of `dlrs.RollupToCalculate`, DLRS will calculate the values and apply DML on your behalf.
+Pass a prepared list of `dlrs.RollupService.RollupToCalculate`, DLRS will calculate the values and apply DML on your behalf.
 
 ```apex
 /**
   * Executes Process Builder rollups
   **/
-global static void rollup(List<dlrs.RollupToCalculate> rollupsToCalculate);
+global static void rollup(List<dlrs.RollupService.RollupToCalculate> rollupsToCalculate);
 ```
 
 Same overall processing and code path as `Realtime` and `Watch for Changes and Process Later` modes but instead runs only rollups in `Developer` mode. Existing and New records are for determining which records changed, rollup values are still taken from SOQL queries.
@@ -102,7 +102,7 @@ global static Id runJobToCalculate(
 /**
   * Describes a specific rollup to process
   **/
-global class dlrs.RollupToCalculate {
+global class dlrs.RollupService.RollupToCalculate {
   global Id parentId;
   global String rollupSummaryUniqueName;
 }
