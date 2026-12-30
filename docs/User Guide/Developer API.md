@@ -14,13 +14,13 @@ Declarative Lookup Rollup Summaries includes globally exposed methods for drivin
 
 ### dlrs.RollupService.triggerHandler
 
-DLRS generated triggers or customer-managed triggers can invoke this is a clean handoff when a trigger runs, it will collect the Trigger variables and process rollups for `Realtime` and `Watch for Changes and Process Later` modes.
+DLRS generated triggers or customer-managed triggers can invoke this as a clean handoff when a trigger runs, it will collect the Trigger variables and process rollups for `Realtime` and `Watch for Changes and Process Later` modes.
 
 ```apex
 /**
   * Apex Trigger helper, automatically resolves child records to process via LREngine and lookups described in RollupSummary
   *    also determines if based on the old trigger records if the rollup processing needs to occur
-  * @param childObjectType This can be used in cases where the prior overload was used an the Id.getSobjectType method fails to return the SOBjectType (see Issue 17 in the repo)
+  * @param childObjectType This can be used in cases where the prior overload was used and the Id.getSObjectType method fails to return the SObjectType (see Issue 17 in the repo)
   **/
 global static void triggerHandler(SObjectType childObjectType);
 ```
@@ -40,7 +40,7 @@ Same overall processing and code path as `Realtime` and `Watch for Changes and P
 
 ```apex
 /**
-  * Developer API for the tool, only executes Rollup Summmaries with Calculation Mode set to Developer
+  * Developer API for the tool, only executes Rollup Summaries with Calculation Mode set to Developer
   *
   * Automatically resolves child records to process via LREngine and lookups described in RollupSummary
   *    also determines if based on the old records if the rollup processing needs to occur
@@ -65,7 +65,7 @@ Invokes DLRS for a set of child records that you want to evaluate rollups for, u
 
 ```apex
 /**
-  * Developer API for the tool, only executes Rollup Summmaries with Calculation Mode set to Developer
+  * Developer API for the tool, only executes Rollup Summaries with Calculation Mode set to Developer
   *
   * @param childRecords Child records being modified
   * @returns Array of master records containing the updated rollups, calling code must perform update DML operation
@@ -105,7 +105,7 @@ Start the `dlrs.RollupJob` batch job to process any `dlrs__LookupRollupSummarySc
 global static Id runJobToProcessScheduledItems();
 ```
 
-### dlrs.RollupService.RollupToCaclulate
+### dlrs.RollupService.RollupToCalculate
 
 `dlrs.RollupService.RollupToCalculate` is a paired parent record id and rollup unique name that you want DLRS to recalculate for you. Pass a list of those to `dlrs.RollupService.rollup` for DLRS to calculate and apply those changes to the parent record on your behalf.
 
@@ -181,7 +181,7 @@ global static void clearAllBypasses();
 
 ## dlrs.RollupJob
 
-The `dlrs.RollupJob` class' responsibility is to process `dlrs__LookupRollupSummaryScheduleItems__c` records that are added by a rollup in `Watch for Changes and Process Later` mode, or when a parent is merged. (Schedule Items are used to allow time for the merge to settle before we recalculate, even if the rollup is in `Realtime` mode)
+The `dlrs.RollupJob` class' responsibility is to process `dlrs__LookupRollupSummaryScheduleItems__c` records that are added by a rollup in `Watch for Changes and Process Later` mode, or when a parent is merged. (Schedule Items are used to allow time for the merge to settle before we recalculate, even if the rollup is in `Realtime` mode.)
 
 It is set to global access so it can be scheduled directly from Apex or the Setup > Apex Classes screen's _Schedule Apex_ button. We recommend using the `Manage Rollup Job` button on the main app page for the best scheduling experience.
 
@@ -217,7 +217,7 @@ global class RollupToCalculate {
 ```apex
   @InvocableMethod(
     label='Calculates a rollup'
-    description='Provide the Id of the parent record and the unique name of the rollup to calculate, you specificy the same Id multiple times to invoke multiple rollups'
+    description='Provide the Id of the parent record and the unique name of the rollup to calculate, you specify the same Id multiple times to invoke multiple rollups'
   )
   global static void calculate(List<dlrs.RollupActionCalculate.RollupToCalculate> rollupsToCalculate)
 ```
