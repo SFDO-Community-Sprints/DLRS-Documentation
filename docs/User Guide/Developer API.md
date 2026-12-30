@@ -14,7 +14,7 @@ Declarative Lookup Rollup Summaries includes globally exposed methods for drivin
 
 ### dlrs.RollupService.triggerHandler
 
-DLRS generated triggers or customer-managed triggers can invoke this as a clean handoff when a trigger runs, it will collect the Trigger variables and process rollups for `Realtime` and `Watch for Changes and Process Later` modes.
+DLRS generated triggers or customer-managed triggers can invoke this as a clean handoff when a trigger runs. It will collect the Trigger variables and process rollups for `Realtime` and `Watch for Changes and Process Later` modes.
 
 ```apex
 /**
