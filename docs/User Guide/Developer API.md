@@ -57,7 +57,7 @@ Uses the same processing and code path as [`triggerHandler`](#dlrsrollupservicet
   * @param newRecords Inserted/Updated/Undeleted records
   * @param sObjectType SObjectType of the existing/new records
   *
-  * @usage rollup(Trigger.oldMap, Trigger.newMap, Account.SObjectType)
+  * @usage dlrs.RollupService.rollup(Trigger.oldMap, Trigger.newMap, Account.SObjectType)
   *
   * @remark All SObjects (existing and new) must be of the same SObjectType
   * @remark Supports mixture of old/new records.  For example, you can include a record
