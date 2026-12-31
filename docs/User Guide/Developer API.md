@@ -8,13 +8,13 @@ has_children: false
 
 # Using DLRS through the Developer API
 
-Declarative Lookup Rollup Summaries includes globally exposed methods for driving it directly through Apex or other tools. This enables you to do things like have your own triggers or only invoke DLRS under limited or explicit conditions. You can use the API's bypass methods to control which rollups are evaluated, disabling specific or all rollups for that transaction.
+Declarative Lookup Rollup Summaries includes globally exposed methods for driving it directly through Apex or other tools. This enables you to do things like have your own triggers or only invoke DLRS under limited or explicit conditions. You can use the API's bypass methods to control which rollups are evaluated, disabling some or all rollups for that transaction.
 
 Note that some methods are limited to specific Calculation Modes (this will be clearly marked below).
 
 ## Responding to record changes
 
-Use `triggerHandler` for rollups in the `Realtime` and `Watch for Changes and Process Later` Calculation Modes. For rollups in the `Developer` Calculation Mode, use one of the two `rollup` overloads below, depending on whether you want DLRS to save the results or return them to you.
+Use `triggerHandler` for rollups using the `Realtime` and `Watch for Changes and Process Later` Calculation Modes. For rollups in the `Developer` Calculation Mode, use one of the two `rollup` overloads below, depending on whether you want DLRS to save the results itself or return them to you.
 
 ### dlrs.RollupService.triggerHandler
 
@@ -49,7 +49,7 @@ trigger ContactRollups on Contact
 
 **Supported Calculation Modes:** `Developer`
 
-Uses the same processing and code path as [`triggerHandler`](#dlrsrollupservicetriggerhandler), but instead runs any rollups using the `Developer` Calculation Mode. DLRS uses the existing and new records only to work out which records changed and which parents are affected. The rollup values themselves come from SOQL queries against the database, not from the records you pass in.
+Uses the same processing and code path as [`triggerHandler`](#dlrsrollupservicetriggerhandler), but instead runs any rollups with the `Developer` Calculation Mode. DLRS uses the existing and new records only to work out which records changed and which parents are affected. The rollup values themselves come from SOQL queries against the database, not from the records you pass in.
 
 ```apex
 /**
