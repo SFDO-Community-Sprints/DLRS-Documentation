@@ -211,7 +211,7 @@ global static Id runJobToProcessScheduledItems();
 
 DLRS supports disabling a rollup just for the current transaction. Using these APIs affects only the current transaction and changes do not persist. Use these when you know that a rollup is not needed and you want to save CPU time, or when you know DLRS taking action won't work or will cause undesired outcomes.
 
-Bypasses are checked when rollups run in response to record changes, through `triggerHandler` or `rollup(existingRecords, newRecords, sObjectType)`. They are not checked when you request a rollup directly with `rollup(rollupsToCalculate)`, `rollup(childRecords)` or the `dlrs.RollupActionCalculate` invocable action.
+Note that bypasses are currently only checked by [`triggerHandler`](#dlrsrollupservicetriggerhandler) and [`rollup(existingRecords, newRecords, sObjectType)`](#dlrsrollupservicerollupexistingrecords-newrecords-sobjecttype). The following methods run rollups directly without checking bypasses: [`rollup(childRecords)`](#dlrsrollupservicerollupchildrecords), [`rollup(rollupsToCalculate)`](#dlrsrollupservicerolluprollupstocalculate) and the [`dlrs.RollupActionCalculate`](#dlrsrollupactioncalculatecalculate) invocable action. Bypasses also cannot be applied to batch jobs, which run in their own transactions. To stop batch jobs, use the Disable DLRS Globally setting described in [Disable DLRS](https://sfdo-community-sprints.github.io/DLRS-Documentation/User%20Guide/Disable%20DLRS.html).
 
 ### dlrs.RollupService.isBypassed
 
