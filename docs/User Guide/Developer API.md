@@ -204,7 +204,7 @@ These methods start Batch Apex jobs that recalculate rollups in bulk and run asy
 
 **Supported Calculation Modes:** All
 
-Initiate a _Full Recalculate_ for a given rollup by passing in the rollup's unique name.
+Initiate a _Full Recalculate_ for a given rollup by passing in the rollup's record Id.
 
 ```apex
 /**
