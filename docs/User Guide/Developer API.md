@@ -102,7 +102,7 @@ global static void rollup(
 );
 ```
 
-### dlrs.RollupService.RollupToCalculate
+### dlrs.RollupService.RollupToCalculate class
 
 `dlrs.RollupService.RollupToCalculate` is a paired parent record id and rollup unique name that you want DLRS to recalculate for you. Pass a list of those to `dlrs.RollupService.rollup` for DLRS to calculate and apply those changes to the parent record on your behalf.
 
@@ -134,7 +134,7 @@ The `calculate` invocable method takes a list of `dlrs.RollupActionCalculate.Rol
   )
 ```
 
-### dlrs.RollupActionCalculate.RollupToCalculate
+### dlrs.RollupActionCalculate.RollupToCalculate class
 
 ```apex
 /**
@@ -174,18 +174,7 @@ global static Id runJobToCalculate(
 );
 ```
 
-### dlrs.RollupService.runJobToProcessScheduledItems
-
-Start the `dlrs.RollupJob` batch job to process any `dlrs__LookupRollupSummaryScheduleItems__c` records in your org.
-
-```apex
-/**
-  * Starts the Job to process the scheduled items for rollup
-  **/
-global static Id runJobToProcessScheduledItems();
-```
-
-### dlrs.RollupJob
+### dlrs.RollupJob class
 
 The `dlrs.RollupJob` class' responsibility is to process `dlrs__LookupRollupSummaryScheduleItems__c` records that are added by a rollup in the `Watch for Changes and Process Later` Calculation Mode, or when a parent is merged. (Schedule Items are used to allow time for the merge to settle before we recalculate, even if the rollup is in `Realtime` mode.)
 
@@ -197,6 +186,17 @@ It is set to global access so it can be scheduled directly from Apex or the Setu
  **/
 global with sharing class dlrs.RollupJob
   implements Schedulable, Database.Batchable<sObject> {}
+```
+
+### dlrs.RollupService.runJobToProcessScheduledItems
+
+Start the `dlrs.RollupJob` batch job to process any `dlrs__LookupRollupSummaryScheduleItems__c` records in your org.
+
+```apex
+/**
+  * Starts the Job to process the scheduled items for rollup
+  **/
+global static Id runJobToProcessScheduledItems();
 ```
 
 ## Bypassing rollups
