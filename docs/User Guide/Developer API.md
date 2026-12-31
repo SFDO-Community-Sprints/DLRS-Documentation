@@ -24,14 +24,13 @@ DLRS generated triggers or customer-managed triggers can invoke this as a clean 
 
 ```apex
 /**
-  * Apex Trigger helper, automatically resolves child records to process via LREngine
-  *    and lookups described in RollupSummary
-  *    also determines if based on the old trigger records
-  *    if the rollup processing needs to occur
-  * @param childObjectType This can be used in cases where the prior overload was used
-  *        and the Id.getSObjectType method fails to return the SObjectType
-  *        (see Issue 17 in the repo)
-  **/
+ * Apex Trigger helper, automatically resolves child records to process via
+ * LREngine and lookups described in RollupSummary. Also determines, based on
+ * the old trigger records, if the rollup processing needs to occur.
+ * @param childObjectType This can be used in cases where the prior overload was used
+ *        and the Id.getSObjectType method fails to return the SObjectType
+ *        (see Issue 17 in the repo)
+ **/
 global static void triggerHandler(SObjectType childObjectType);
 ```
 
@@ -45,28 +44,28 @@ Uses the same processing and code path as [`triggerHandler`](#dlrsrollupservicet
 
 ```apex
 /**
-  * Developer API for the tool, only executes Rollup Summaries with Calculation Mode
-  *    set to Developer
-  *
-  * Automatically resolves child records to process via LREngine and lookups described
-  *    in RollupSummary
-  *    also determines if based on the old records
-  *    if the rollup processing needs to occur
-  *
-  * @param existingRecords Deleted or existing version of Updated records
-  * @param newRecords Inserted/Updated/Undeleted records
-  * @param sObjectType SObjectType of the existing/new records
-  *
-  * @usage dlrs.RollupService.rollup(Trigger.oldMap, Trigger.newMap, Account.SObjectType)
-  *
-  * @remark All SObjects (existing and new) must be of the same SObjectType
-  * @remark Supports mixture of old/new records.  For example, you can include a record
-  *         in existing that was deleted and a record in new that was inserted.
-  **/
+ * Developer API for the tool, only executes Rollup Summaries
+ * with Calculation Mode set to Developer
+ *
+ * Automatically resolves child records to process via LREngine and lookups
+ * described in RollupSummary. Also determines, based on the old records,
+ * if the rollup processing needs to occur.
+ *
+ * @param existingRecords Deleted or existing version of Updated records
+ * @param newRecords Inserted/Updated/Undeleted records
+ * @param sObjectType SObjectType of the existing/new records
+ *
+ * @usage dlrs.RollupService.rollup(Trigger.oldMap, Trigger.newMap, Account.SObjectType)
+ *
+ * @remark All SObjects (existing and new) must be of the same SObjectType
+ * @remark Supports mixture of old/new records. For example, you can include a record
+ *         in existing that was deleted and a record in new that was inserted.
+ **/
 global static void rollup(
   Map<Id, SObject> existingRecords,
   Map<Id, SObject> newRecords,
-  Schema.SObjectType sObjectType);
+  Schema.SObjectType sObjectType
+);
 ```
 
 ### dlrs.RollupService.rollup(childRecords)
@@ -77,13 +76,13 @@ Use to evaluate `Developer` mode rollups for a set of child records, but handle 
 
 ```apex
 /**
-  * Developer API for the tool, only executes Rollup Summaries with Calculation Mode
-  *    set to Developer
-  *
-  * @param childRecords Child records being modified
-  * @returns Array of master records containing the updated rollups, calling code must
-  *          perform update DML operation
-  **/
+ * Developer API for the tool, only executes Rollup Summaries
+ * with Calculation Mode set to Developer
+ *
+ * @param childRecords Child records being modified
+ * @returns Array of master records containing the updated rollups, calling code must
+ *          perform update DML operation
+ **/
 global static List<SObject> rollup(List<SObject> childRecords);
 ```
 
@@ -99,8 +98,8 @@ Pass a prepared list of `dlrs.RollupService.RollupToCalculate`, DLRS will calcul
 
 ```apex
 /**
-  * Executes Process Builder rollups
-  **/
+ * Executes Process Builder rollups
+ **/
 global static void rollup(
   List<dlrs.RollupService.RollupToCalculate> rollupsToCalculate
 );
@@ -112,8 +111,8 @@ global static void rollup(
 
 ```apex
 /**
-  * Describes a specific rollup to process
-  **/
+ * Describes a specific rollup to process
+ **/
 global class dlrs.RollupService.RollupToCalculate {
   global Id parentId;
   global String rollupSummaryUniqueName;
@@ -129,21 +128,21 @@ global class dlrs.RollupService.RollupToCalculate {
 The `calculate` invocable method takes a list of `dlrs.RollupActionCalculate.RollupToCalculate` as the work list to process. Each instance holds the parent record's id and the unique name of the rollup that should be run. Include one object instance for each parent & rollup pair that needs to be evaluated.
 
 ```apex
-  @InvocableMethod(
-    label='Calculates a rollup'
-    description='Provide the Id of the parent record and the unique name of the rollup to calculate, you specify the same Id multiple times to invoke multiple rollups'
-  )
-  global static void calculate(
-    List<dlrs.RollupActionCalculate.RollupToCalculate> rollupsToCalculate
-  )
+@InvocableMethod(
+  label='Calculates a rollup'
+  description='Provide the Id of the parent record and the unique name of the rollup to calculate, you specify the same Id multiple times to invoke multiple rollups'
+)
+global static void calculate(
+  List<dlrs.RollupActionCalculate.RollupToCalculate> rollupsToCalculate
+);
 ```
 
 ### dlrs.RollupActionCalculate.RollupToCalculate class
 
 ```apex
 /**
-  * Describes a specific rollup to process
-  **/
+ * Describes a specific rollup to process
+ **/
 global class dlrs.RollupActionCalculate.RollupToCalculate {
   @InvocableVariable(label='Parent Record Id' required=true)
   global Id ParentId;
@@ -164,8 +163,8 @@ Initiate a _Full Recalculate_ for a given rollup by passing in the rollup's uniq
 
 ```apex
 /**
-  * Starts the Job to recalculate the given rollup
-  **/
+ * Starts the Job to recalculate the given rollup
+ **/
 global static Id runJobToCalculate(String lookupId);
 ```
 
@@ -173,9 +172,9 @@ Optionally, pass a string _where clause_ to filter to specific parent records.
 
 ```apex
 /**
-  * Starts the Job to recalculate the given rollup filtering the master object records
-  *    by the WHERE clause
-  **/
+ * Starts the Job to recalculate the given rollup filtering the master object
+ * records by the WHERE clause
+ **/
 global static Id runJobToCalculate(
   String lookupId,
   String masterWhereClause
@@ -202,8 +201,8 @@ Starts a `dlrs.RollupJob` batch job immediately to process any Schedule Items in
 
 ```apex
 /**
-  * Starts the Job to process the scheduled items for rollup
-  **/
+ * Starts the Job to process the scheduled items for rollup
+ **/
 global static Id runJobToProcessScheduledItems();
 ```
 
@@ -217,8 +216,8 @@ Note that bypasses are currently only checked by [`triggerHandler`](#dlrsrollups
 
 ```apex
 /**
-  * Allows the subscriber to check if a specific rollup is bypassed or not.
-  */
+ * Allows the subscriber to check if a specific rollup is bypassed or not.
+ */
 global static Boolean isBypassed(String rollupName);
 ```
 
@@ -226,8 +225,8 @@ global static Boolean isBypassed(String rollupName);
 
 ```apex
 /**
-  * Allows the bypass of a rollup, given its unique name.
-  */
+ * Allows the bypass of a rollup, given its unique name.
+ */
 global static Boolean bypass(String rollupName);
 ```
 
@@ -235,9 +234,9 @@ global static Boolean bypass(String rollupName);
 
 ```apex
 /**
-  * Allow the bypass of all rollups for this transaction, can be cleared with
-  *    "clearAllBypasses" method
-  */
+ * Allow the bypass of all rollups for this transaction,
+ * can be cleared with "clearAllBypasses" method
+ */
 global static void bypassAll();
 ```
 
@@ -245,8 +244,8 @@ global static void bypassAll();
 
 ```apex
 /**
-  * Clears the bypass of a rollup, given its unique name.
-  */
+ * Clears the bypass of a rollup, given its unique name.
+ */
 global static Boolean clearBypass(String rollupName);
 ```
 
@@ -254,8 +253,8 @@ global static Boolean clearBypass(String rollupName);
 
 ```apex
 /**
-  * Clears the bypass of all rollups.
-  */
+ * Clears the bypass of all rollups.
+ */
 global static void clearAllBypasses();
 ```
 
@@ -267,7 +266,7 @@ Useful if you have custom code that needs to invoke DLRS to get code coverage.
 
 ```apex
 /**
-  * Apex Test handler (call from Apex Test only)
-  **/
+ * Apex Test handler (call from Apex Test only)
+ **/
 global static void testHandler(SObject dummyChildRecord);
 ```
