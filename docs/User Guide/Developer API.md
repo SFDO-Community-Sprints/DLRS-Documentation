@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Developer API
-nav_order: 99
+nav_order: 8.5
 parent: User Guide
 has_children: false
 ---
@@ -10,7 +10,7 @@ has_children: false
 
 Declarative Lookup Rollup Summaries includes globally exposed methods for driving it directly through Apex or other tools. This enables you to do things like have your own triggers or only invoke DLRS under limited or explicit conditions. You can use the API's bypass methods to control which rollups are evaluated, disabling some or all rollups for that transaction.
 
-Note that some methods are limited to specific Calculation Modes (this will be clearly marked below).
+Note that some methods are limited to specific Calculation Modes.
 
 ## Responding to record changes
 
